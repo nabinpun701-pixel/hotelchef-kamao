@@ -1,0 +1,1960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HotelChef Kamao — Hotel Cooking Training &amp; Earning App</title>
+  <meta name="description" content="Fill the quick chef registration form, enter the hotel cooking academy, watch commercial kitchen videos, pass quizzes, and earn rewards." />
+  <meta name="theme-color" content="#ea580c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="HotelChef Kamao" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8f7f4;
+      --content: #f1efe9;
+      --card: #ffffff;
+      --sidebar: #f4f2ec;
+      --border: #e2ddd3;
+      --card-border: #e2ddd3;
+      --foreground: #1c1917;
+      --muted-foreground: #57534e;
+      --placeholder: #a8a29e;
+      --code-foreground: #1c1917;
+      --primary: #ea580c;
+      --primary-foreground: #ffffff;
+      --secondary: #e7e5e4;
+      --secondary-foreground: #1c1917;
+      --accent: #f97316;
+      --link: #c2410c;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #dc2626;
+      --chart-1: #ea580c;
+      --chart-2: #0f766e;
+      --chart-3: #d97706;
+      --chart-4: #be123c;
+      --chart-5: #0369a1;
+      --chart-6: #15803d;
+    }
+    html.dark {
+      --background: #0f0e0d;
+      --content: #171513;
+      --card: #1f1c19;
+      --sidebar: #151311;
+      --border: #332e29;
+      --card-border: #332e29;
+      --foreground: #f5f2ed;
+      --muted-foreground: #a8a29e;
+      --placeholder: #78716c;
+      --code-foreground: #f5f2ed;
+      --primary: #f97316;
+      --primary-foreground: #111111;
+      --secondary: #292524;
+      --secondary-foreground: #f5f2ed;
+      --accent: #fb923c;
+      --link: #fb923c;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --chart-1: #f97316;
+      --chart-2: #14b8a6;
+      --chart-3: #f59e0b;
+      --chart-4: #f43f5e;
+      --chart-5: #38bdf8;
+      --chart-6: #22c55e;
+    }
+    html, body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--foreground);
+      overflow-x: hidden;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in { animation: fadeSlide 0.24s ease-out both; }
+    .toast-enter { animation: fadeSlide 0.2s ease-out both; }
+    .bg-primary-soft { background: color-mix(in srgb, var(--primary) 12%, transparent); }
+    .bg-primary-soft:hover { background: color-mix(in srgb, var(--primary) 18%, transparent); }
+    .border-primary-soft { border-color: color-mix(in srgb, var(--primary) 30%, transparent); }
+    .bg-success-soft { background: color-mix(in srgb, var(--success) 12%, transparent); }
+    .border-success-soft { border-color: color-mix(in srgb, var(--success) 35%, transparent); }
+    .bg-error-soft { background: color-mix(in srgb, var(--error) 12%, transparent); }
+    .border-error-soft { border-color: color-mix(in srgb, var(--error) 35%, transparent); }
+    .bg-warning-soft { background: color-mix(in srgb, var(--warning) 12%, transparent); }
+    .border-warning-soft { border-color: color-mix(in srgb, var(--warning) 35%, transparent); }
+    .bg-card-glass { background: color-mix(in srgb, var(--card) 92%, transparent); }
+    .bg-primary-tint { background: color-mix(in srgb, var(--primary) 10%, transparent); }
+    .hover-border-primary:hover { border-color: color-mix(in srgb, var(--primary) 60%, transparent); }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+
+  <!-- ===================== ENTRY GATE: JOIN / FORM FILL-UP ===================== -->
+  <div id="entry-screen" class="min-h-screen flex flex-col">
+    <!-- Minimal Entry Header -->
+    <header class="border-b border-[var(--border)] bg-card-glass backdrop-blur">
+      <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"></path>
+              <line x1="6" y1="17" x2="18" y2="17"></line>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <div class="font-bold text-base tracking-tight">HotelChef Kamao</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Hotel Cooking Academy &bull; Learn &amp; Earn</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="toggleTheme()" aria-label="Toggle theme" class="w-8 h-8 rounded-lg border border-[var(--border)] bg-[var(--content)] flex items-center justify-center text-sm hover:border-[var(--primary)] transition-colors" title="Light / Dark Mode">
+            <span class="theme-icon">🌙</span>
+          </button>
+          <span class="px-2.5 py-1 rounded-full text-xs font-semibold border border-success-soft bg-success-soft text-[var(--success)] tabular whitespace-nowrap">
+            +Rs. 20 Bonus
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Entry Main Grid -->
+    <main class="flex-1 flex items-center justify-center px-4 py-8">
+      <div class="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        <!-- Left Intro Panel -->
+        <div class="lg:col-span-5 space-y-5 animate-in">
+          <div class="space-y-3">
+            <div class="inline-flex items-center gap-2 text-xs font-semibold text-[var(--primary)]">
+              <span class="w-2 h-2 rounded-full bg-[var(--primary)]"></span>
+              <span>Hotel Kitchen Skill &amp; Earning Portal</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-tight">
+              Form fill-up garnus ra Hotel Cooking video herera skill + kamai suru garnus
+            </h1>
+            <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+              5-star hotel style gravy, tandoor, continental sauces, Chinese wok, bakery, banquet bulk prep, ra HACCP food hygiene siknus. Video 100% herda points ra cash bonus milcha.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2.5">
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-primary-tint text-[var(--primary)] flex items-center justify-center shrink-0 font-bold text-xs">01</div>
+              <div>
+                <div class="text-sm font-semibold">Quick Form Fill-Up</div>
+                <div class="text-xs text-[var(--muted-foreground)]">Name, phone, ra hotel department chhannus (+Rs. 20 bonus).</div>
+              </div>
+            </div>
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-primary-tint text-[var(--primary)] flex items-center justify-center shrink-0 font-bold text-xs">02</div>
+              <div>
+                <div class="text-sm font-semibold">Watch Hotel Videos</div>
+                <div class="text-xs text-[var(--muted-foreground)]">Commercial recipes, batch specs, ra chef SOPs hernus.</div>
+              </div>
+            </div>
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-success-soft text-[var(--success)] flex items-center justify-center shrink-0 font-bold text-xs">03</div>
+              <div>
+                <div class="text-sm font-semibold">Pass Quiz &amp; Earn</div>
+                <div class="text-xs text-[var(--muted-foreground)]">10 pts = Rs. 1 &bull; Demo wallet (eSewa / Khalti / Bank).</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="returning-notice" class="hidden rounded-xl border border-primary-soft bg-primary-tint p-3.5 flex items-center justify-between gap-3">
+            <div class="text-xs sm:text-sm">
+              Already joined as <strong id="returning-name"></strong>?
+            </div>
+            <button type="button" onclick="enterMainApp()" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold shrink-0 hover:opacity-90">
+              Enter App &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Registration Form Card -->
+        <div class="lg:col-span-7 animate-in">
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="border-b border-[var(--border)] pb-3 flex items-center justify-between gap-3">
+              <div>
+                <h2 class="text-lg font-bold tracking-tight">Chef Registration Form</h2>
+                <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Vitra pasna ko lagi yo form bharera submit garnus (1 minute).</p>
+              </div>
+              <span class="text-xs font-medium text-[var(--muted-foreground)] shrink-0">Step 1 of 1</span>
+            </div>
+
+            <form id="join-form" onsubmit="submitJoinForm(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <label class="space-y-1 text-xs font-medium text-[var(--muted-foreground)] sm:col-span-2">
+                  Full Name (Pura Naam) <span class="text-[var(--error)]">*</span>
+                  <input id="jf-name" type="text" required placeholder="e.g. Rajesh Tamang"
+                    class="w-full px-3 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+                </label>
+
+                <label class="space-y-1 text-xs font-medium text-[var(--muted-foreground)]">
+                  Phone / WhatsApp <span class="text-[var(--error)]">*</span>
+                  <input id="jf-phone" type="tel" required placeholder="98XXXXXXXX"
+                    class="w-full px-3 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+                </label>
+
+                <label class="space-y-1 text-xs font-medium text-[var(--muted-foreground)]">
+                  City / Country <span class="text-[var(--error)]">*</span>
+                  <input id="jf-city" type="text" required placeholder="e.g. Kathmandu / Dubai"
+                    class="w-full px-3 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+                </label>
+
+                <label class="space-y-1 text-xs font-medium text-[var(--muted-foreground)]">
+                  Current Cooking Level <span class="text-[var(--error)]">*</span>
+                  <select id="jf-level" required
+                    class="w-full px-3 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
+                    <option value="Kitchen Helper / Beginner">Kitchen Helper / Beginner</option>
+                    <option value="Home Cook">Home Cook</option>
+                    <option value="Commis III / Assistant Chef">Commis III / Assistant Chef</option>
+                    <option value="Commis I / Chef de Partie">Commis I / Chef de Partie</option>
+                    <option value="Experienced Hotel Chef">Experienced Hotel Chef</option>
+                  </select>
+                </label>
+
+                <label class="space-y-1 text-xs font-medium text-[var(--muted-foreground)]">
+                  Hotel Department Interest <span class="text-[var(--error)]">*</span>
+                  <select id="jf-dept" required
+                    class="w-full px-3 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
+                    <option value="All Departments">All Departments</option>
+                    <option value="Indian & Tandoor">Indian &amp; Tandoor</option>
+                    <option value="Continental & Sauces">Continental &amp; Sauces</option>
+                    <option value="Chinese & Wok">Chinese &amp; Wok</option>
+                    <option value="Banquet & Bulk Prep">Banquet &amp; Bulk Prep</option>
+                    <option value="Bakery & Pastry">Bakery &amp; Pastry</option>
+                    <option value="Food Safety & HACCP">Food Safety &amp; HACCP</option>
+                  </select>
+                </label>
+
+                <label class="space-y-1 text-xs font-medium text-[var(--muted-foreground)]">
+                  Email (Optional)
+                  <input id="jf-email" type="email" placeholder="name@example.com"
+                    class="w-full px-3 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+                </label>
+
+                <label class="space-y-1 text-xs font-medium text-[var(--muted-foreground)]">
+                  Referral Code (Optional)
+                  <input id="jf-ref" type="text" placeholder="HOTEL2026"
+                    class="w-full px-3 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm font-mono text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+                </label>
+              </div>
+
+              <label class="flex items-start gap-2.5 p-3 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs text-[var(--muted-foreground)] cursor-pointer">
+                <input id="jf-agree" type="checkbox" required class="mt-0.5 accent-[var(--primary)]" />
+                <span>Ma hotel cooking training video haru dhyan diyera herne ra hygiene/skill standards sikne chu. <span class="text-[var(--foreground)] font-medium">(Demo prototype — saves only in this browser)</span></span>
+              </label>
+
+              <button type="submit"
+                class="w-full py-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+                <span>Submit Form &amp; Enter Kitchen (+Rs. 20 Bonus)</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================== MAIN APP SHELL ===================== -->
+  <div id="app" class="hidden min-h-screen flex flex-col">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 border-b border-[var(--border)] bg-card-glass backdrop-blur">
+      <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+        <!-- Brand -->
+        <button onclick="switchTab('home')" class="flex items-center gap-2.5 text-left min-w-0 shrink-0 focus:outline-none">
+          <div class="w-9 h-9 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"></path>
+              <line x1="6" y1="17" x2="18" y2="17"></line>
+            </svg>
+          </div>
+          <div class="leading-tight min-w-0">
+            <div class="font-bold text-base tracking-tight truncate">HotelChef Kamao</div>
+            <div id="header-welcome" class="text-xs text-[var(--muted-foreground)] hidden sm:block truncate max-w-[180px]">Hotel Cooking Academy</div>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1">
+          <button data-nav="home" onclick="switchTab('home')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">Training</button>
+          <button data-nav="skills" onclick="switchTab('skills')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">Chef Profile</button>
+          <button data-nav="wallet" onclick="switchTab('wallet')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">Wallet</button>
+          <button data-nav="admin" onclick="switchTab('admin')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">Forms &amp; Add</button>
+        </nav>
+
+        <!-- Live Balance & Form Button -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="toggleTheme()" aria-label="Toggle theme" class="w-8 h-8 rounded-lg border border-[var(--border)] bg-[var(--content)] flex items-center justify-center text-sm hover:border-[var(--primary)] transition-colors" title="Light / Dark Mode">
+            <span class="theme-icon">🌙</span>
+          </button>
+          <button onclick="openEntryForm()" title="Open Join Form" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition-colors text-xs font-medium">
+            Join Form
+          </button>
+          <button onclick="switchTab('wallet')" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-primary-soft border border-primary-soft transition-colors text-xs sm:text-sm font-semibold tabular">
+            <span class="w-2 h-2 rounded-full bg-[var(--success)]"></span>
+            <span id="header-balance">Rs. 0.00</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Prototype Notice Bar -->
+    <div class="bg-[var(--content)] border-b border-[var(--border)]">
+      <div class="max-w-6xl mx-auto px-4 py-1.5 flex items-center justify-between gap-3 text-xs text-[var(--muted-foreground)]">
+        <span class="truncate">Live Mobile Demo: Form &amp; wallet save in your phone browser (ready for backend).</span>
+        <button onclick="copyReferral()" class="text-[var(--link)] hover:underline font-medium shrink-0">Share Form Link</button>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-5 pb-24 md:pb-8">
+      <!-- TAB: HOME (HOTEL TRAINING VIDEOS) -->
+      <section id="tab-home" class="space-y-5 animate-in">
+        <!-- Hero Banner -->
+        <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div class="space-y-2.5 max-w-xl">
+            <div class="inline-flex items-center gap-2 text-xs font-medium text-[var(--success)]">
+              <span class="w-2 h-2 rounded-full bg-[var(--success)]"></span>
+              <span id="hero-dept-tag">Welcome to HotelChef Kamao</span>
+            </div>
+            <h1 class="text-xl sm:text-2xl font-bold tracking-tight leading-snug">
+              Hotel Kitchen Cooking training video herera Chef skill badhaunus ra kamai garnus
+            </h1>
+            <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+              Click any commercial kitchen video below, learn hotel SOPs and batch ratios to 100%, answer 1 quick chef quiz, and earn points into your wallet (10 pts = Rs. 1).
+            </p>
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+              <button onclick="openFeaturedVideo()" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-medium hover:opacity-90 transition-opacity flex items-center gap-2">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                Start Hotel Lesson
+              </button>
+              <button onclick="openEntryForm()" class="px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--card)] text-sm font-medium transition-colors">
+                Edit Join Form
+              </button>
+            </div>
+          </div>
+
+          <!-- Compact Quick Stats -->
+          <div class="grid grid-cols-3 md:grid-cols-1 gap-2.5 md:w-52 shrink-0">
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 flex flex-col md:flex-row md:items-center md:justify-between gap-0.5">
+              <span class="text-xs text-[var(--muted-foreground)]">Completed</span>
+              <span id="stat-completed" class="text-sm sm:text-base font-bold tabular">0 / 6</span>
+            </div>
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 flex flex-col md:flex-row md:items-center md:justify-between gap-0.5">
+              <span class="text-xs text-[var(--muted-foreground)]">Points</span>
+              <span id="stat-points" class="text-sm sm:text-base font-bold tabular text-[var(--primary)]">0 pts</span>
+            </div>
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 flex flex-col md:flex-row md:items-center md:justify-between gap-0.5">
+              <span class="text-xs text-[var(--muted-foreground)]">Available</span>
+              <span id="stat-available" class="text-sm sm:text-base font-bold tabular text-[var(--success)]">Rs. 0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search & Category Filters -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
+          <div id="category-bar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:pb-0"></div>
+          <div class="relative sm:w-64 shrink-0">
+            <svg class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="search-input" type="text" placeholder="Search gravy, wok, haccp..." oninput="renderVideos()"
+              class="w-full pl-9 pr-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-sm placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+          </div>
+        </div>
+
+        <!-- Video Grid -->
+        <div id="video-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        <div id="empty-videos" class="hidden rounded-xl border border-[var(--border)] bg-[var(--card)] p-8 text-center text-sm text-[var(--muted-foreground)]">
+          No hotel training videos match your search. Try another department or publish a new lesson in "Forms &amp; Add".
+        </div>
+      </section>
+
+      <!-- TAB: WATCH PLAYER -->
+      <section id="tab-watch" class="hidden space-y-5 animate-in">
+        <div class="flex items-center justify-between gap-3">
+          <button onclick="exitWatch()" class="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            Back to Training
+          </button>
+          <span id="watch-reward-pill" class="px-2.5 py-1 rounded-full text-xs font-semibold border border-success-soft bg-success-soft text-[var(--success)] tabular"></span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <!-- Left: Player & Controls -->
+          <div class="lg:col-span-2 space-y-4 min-w-0">
+            <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden">
+              <!-- Animated Lesson Canvas Stage -->
+              <div class="relative w-full aspect-video bg-[var(--content)] border-b border-[var(--border)]">
+                <canvas id="lesson-canvas" class="w-full h-full block"></canvas>
+
+                <!-- Floating Slide Overlay -->
+                <div class="absolute inset-x-0 top-0 p-3 sm:p-4 flex items-center justify-between gap-2 pointer-events-none">
+                  <span id="player-chapter-label" class="px-2.5 py-1 rounded-md bg-card-glass border border-[var(--border)] text-xs font-medium backdrop-blur"></span>
+                  <span id="player-status-badge" class="px-2.5 py-1 rounded-md bg-card-glass border border-[var(--border)] text-xs font-semibold tabular backdrop-blur">0% watched</span>
+                </div>
+
+                <!-- Center Big Play Button when paused -->
+                <button id="player-center-btn" onclick="togglePlay()" aria-label="Play video"
+                  class="absolute inset-0 m-auto w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shadow-lg hover:scale-105 transition-transform">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="ml-1"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                </button>
+              </div>
+
+              <!-- Caption & Controls -->
+              <div class="p-4 space-y-3">
+                <div id="player-caption" class="min-h-[42px] px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs sm:text-sm leading-relaxed"></div>
+
+                <!-- Progress Scrubber -->
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)] tabular">
+                    <span id="player-time-now">0:00</span>
+                    <span id="player-verified-text">Watch to 100% to unlock reward</span>
+                    <span id="player-time-total">0:00</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-[var(--content)] border border-[var(--border)] overflow-hidden">
+                    <div id="player-progress-bar" class="h-full bg-[var(--primary)] transition-all duration-150" style="width: 0%"></div>
+                  </div>
+                </div>
+
+                <!-- Buttons Row -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                  <div class="flex items-center gap-2">
+                    <button id="player-toggle-btn" onclick="togglePlay()" class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-medium hover:opacity-90 transition-opacity flex items-center gap-1.5">
+                      <span id="toggle-btn-label">Play Lesson</span>
+                    </button>
+                    <button onclick="cycleSpeed()" id="player-speed-btn" class="px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-semibold tabular hover:border-[var(--primary)] transition-colors">
+                      1x Speed
+                    </button>
+                    <button onclick="restartVideo()" class="px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-medium hover:border-[var(--primary)] transition-colors">
+                      Restart
+                    </button>
+                  </div>
+                  <button id="demo-finish-btn" onclick="fastForwardToEnd()" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] transition-colors">
+                    Fast-forward (Demo)
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Video Info -->
+            <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-2.5">
+              <div class="flex flex-wrap items-center gap-2 text-xs text-[var(--muted-foreground)]">
+                <span id="watch-category" class="px-2 py-0.5 rounded-md bg-[var(--content)] border border-[var(--border)] font-medium text-[var(--foreground)]"></span>
+                <span id="watch-level"></span>
+                <span>&bull;</span>
+                <span id="watch-instructor"></span>
+              </div>
+              <h2 id="watch-title" class="text-lg sm:text-xl font-bold tracking-tight"></h2>
+              <p id="watch-desc" class="text-sm text-[var(--muted-foreground)] leading-relaxed"></p>
+            </div>
+
+            <!-- Skill Check Quiz & Reward Claim -->
+            <div id="quiz-card" class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-4">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="text-base font-bold">Hotel SOP Quiz &amp; Reward Claim</h3>
+                  <p id="quiz-subtitle" class="text-xs text-[var(--muted-foreground)] mt-0.5">Complete watching the lesson to unlock your reward and +50 bonus quiz.</p>
+                </div>
+                <span id="quiz-lock-badge" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] text-xs font-medium shrink-0">Locked</span>
+              </div>
+
+              <div id="quiz-body" class="hidden space-y-3">
+                <p id="quiz-question" class="text-sm font-medium"></p>
+                <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+                <div id="quiz-feedback" class="hidden p-3 rounded-lg border text-xs sm:text-sm font-medium"></div>
+              </div>
+
+              <div id="claim-actions" class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[var(--border)]">
+                <div class="text-xs text-[var(--muted-foreground)]">
+                  Watch Reward: <span id="claim-base-pts" class="font-semibold text-[var(--foreground)] tabular"></span>
+                  &bull; Quiz Bonus: <span class="font-semibold text-[var(--success)] tabular">+50 pts</span>
+                </div>
+                <button id="claim-btn" onclick="claimReward()" disabled
+                  class="px-4 py-2 rounded-lg bg-[var(--success)] text-white text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed hover:opacity-90 transition-opacity">
+                  Claim Reward
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Commercial Specs, SOP Steps & Up Next -->
+          <div class="space-y-4 min-w-0">
+            <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-sm font-bold">Kitchen Specs &amp; Batch Items</h3>
+                <span id="watch-servings" class="text-xs text-[var(--muted-foreground)]"></span>
+              </div>
+              <ul id="watch-ingredients" class="flex flex-wrap gap-1.5 text-xs"></ul>
+            </div>
+
+            <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+              <h3 class="text-sm font-bold">Hotel SOP Steps &amp; Tips</h3>
+              <ul id="watch-chapters" class="space-y-2 text-xs sm:text-sm"></ul>
+            </div>
+
+            <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+              <h3 class="text-sm font-bold">Next Training Videos</h3>
+              <div id="up-next-list" class="space-y-2.5"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: CHEF PROFILE & SKILLS -->
+      <section id="tab-skills" class="hidden space-y-5 animate-in">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-bold tracking-tight">My Chef Profile &amp; Progress</h1>
+            <p class="text-sm text-[var(--muted-foreground)]">Your submitted registration form details and hotel kitchen mastery progress.</p>
+          </div>
+          <div id="skills-level-badge" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-semibold"></div>
+        </div>
+
+        <!-- Registered Profile Card -->
+        <div id="profile-card" class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 id="prof-name" class="text-lg font-bold"></h2>
+              <span id="prof-level" class="px-2 py-0.5 rounded-md border border-primary-soft bg-primary-soft text-[var(--primary)] text-xs font-semibold"></span>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm text-[var(--muted-foreground)]">
+              <span id="prof-dept"></span>
+              <span id="prof-phone"></span>
+              <span id="prof-city"></span>
+            </div>
+          </div>
+          <button onclick="openEntryForm()" class="px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] text-xs sm:text-sm font-medium shrink-0 transition-colors">
+            Edit Join Form
+          </button>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
+            <div class="text-xs text-[var(--muted-foreground)]">Lessons Completed</div>
+            <div id="skill-stat-videos" class="text-2xl font-bold tabular mt-1">0</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
+            <div class="text-xs text-[var(--muted-foreground)]">SOP Quizzes Passed</div>
+            <div id="skill-stat-quizzes" class="text-2xl font-bold tabular mt-1 text-[var(--success)]">0</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
+            <div class="text-xs text-[var(--muted-foreground)]">Hotel Chef XP</div>
+            <div id="skill-stat-xp" class="text-2xl font-bold tabular mt-1 text-[var(--primary)]">0</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
+            <div class="text-xs text-[var(--muted-foreground)]">Training Streak</div>
+            <div id="skill-stat-streak" class="text-2xl font-bold tabular mt-1 text-[var(--warning)]">1 day</div>
+          </div>
+        </div>
+
+        <!-- Department Mastery -->
+        <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4">
+          <h2 class="text-base font-bold">Hotel Department Mastery</h2>
+          <div id="mastery-bars" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- Completed History -->
+        <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3">
+          <h2 class="text-base font-bold">Completed Training Modules</h2>
+          <div id="completed-list" class="space-y-2 text-sm"></div>
+        </div>
+      </section>
+
+      <!-- TAB: WALLET & WITHDRAW -->
+      <section id="tab-wallet" class="hidden space-y-5 animate-in">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Wallet &amp; Kamai (Earnings)</h1>
+          <p class="text-sm text-[var(--muted-foreground)]">Convert earned points into cash (10 pts = Rs. 1) and test demo withdrawal requests.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div class="lg:col-span-2 space-y-4">
+            <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <div class="text-xs text-[var(--muted-foreground)]">Available Balance</div>
+                <div id="wallet-balance" class="text-2xl font-bold tabular text-[var(--success)] mt-1">Rs. 0.00</div>
+                <div id="wallet-points" class="text-xs text-[var(--muted-foreground)] tabular mt-0.5">0 pts</div>
+              </div>
+              <div class="sm:border-l sm:border-[var(--border)] sm:pl-4">
+                <div class="text-xs text-[var(--muted-foreground)]">Total Earned</div>
+                <div id="wallet-total" class="text-2xl font-bold tabular mt-1">Rs. 0.00</div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Join + Videos + Quizzes</div>
+              </div>
+              <div class="sm:border-l sm:border-[var(--border)] sm:pl-4">
+                <div class="text-xs text-[var(--muted-foreground)]">Pending Payout</div>
+                <div id="wallet-pending" class="text-2xl font-bold tabular text-[var(--warning)] mt-1">Rs. 0.00</div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Demo requests</div>
+              </div>
+            </div>
+
+            <!-- Withdraw Form -->
+            <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-base font-bold">Withdraw Funds (Demo)</h2>
+                <span class="text-xs text-[var(--muted-foreground)]">Min. Rs. 100</span>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="payout-methods">
+                <button type="button" data-method="eSewa" onclick="selectMethod('eSewa')" class="method-btn px-3 py-2.5 rounded-lg border text-xs sm:text-sm font-semibold transition-colors">eSewa</button>
+                <button type="button" data-method="Khalti" onclick="selectMethod('Khalti')" class="method-btn px-3 py-2.5 rounded-lg border text-xs sm:text-sm font-semibold transition-colors">Khalti</button>
+                <button type="button" data-method="IME Pay" onclick="selectMethod('IME Pay')" class="method-btn px-3 py-2.5 rounded-lg border text-xs sm:text-sm font-semibold transition-colors">IME Pay</button>
+                <button type="button" data-method="Bank" onclick="selectMethod('Bank')" class="method-btn px-3 py-2.5 rounded-lg border text-xs sm:text-sm font-semibold transition-colors">Bank</button>
+              </div>
+              <form onsubmit="submitWithdraw(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="space-y-1 text-xs font-medium text-[var(--muted-foreground)]">
+                  Account ID / Phone
+                  <input id="wd-account" type="text" required placeholder="98XXXXXXXX"
+                    class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
+                </label>
+                <label class="space-y-1 text-xs font-medium text-[var(--muted-foreground)]">
+                  Amount (Rs.)
+                  <input id="wd-amount" type="number" min="100" step="1" required placeholder="100"
+                    class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm text-[var(--foreground)] tabular focus:outline-none focus:border-[var(--primary)]" />
+                </label>
+                <div class="sm:col-span-2 flex items-center justify-between gap-3 pt-1">
+                  <span class="text-xs text-[var(--muted-foreground)]">Simulated payout — real API integration is added at launch.</span>
+                  <button type="submit" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold hover:opacity-90 transition-opacity shrink-0">
+                    Request Payout
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Right: Referral Card -->
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4 flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-primary-tint text-[var(--primary)] flex items-center justify-center">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+              </div>
+              <h2 class="text-base font-bold">Share Form Link &amp; Earn</h2>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+                Yo form link share garnus. Aru le click gari form fill-up garera 1st hotel cooking video herda tapailai <span class="font-semibold text-[var(--success)]">+Rs. 25 (250 pts)</span> bonus milcha.
+              </p>
+              <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-mono truncate" id="ref-link-box">
+                https://nabinpun701-pixel.github.io/hotelchef-kamao/?ref=HOTEL2026
+              </div>
+            </div>
+            <div class="space-y-2 pt-3">
+              <button onclick="copyReferral()" class="w-full py-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold hover:opacity-90 transition-opacity">
+                Copy Form Invite Link
+              </button>
+              <button onclick="simulateReferral()" class="w-full py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-medium hover:border-[var(--primary)] transition-colors">
+                Simulate Chef Form Join (+Rs. 25 Demo)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Transaction History -->
+        <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-base font-bold">Transaction History</h2>
+            <button onclick="resetDemo()" class="text-xs text-[var(--error)] hover:underline">Reset &amp; Test Fresh Form</button>
+          </div>
+          <div id="tx-list" class="overflow-x-auto"></div>
+        </div>
+      </section>
+
+      <!-- TAB: ADMIN (JOINED FORMS + ADD VIDEO) -->
+      <section id="tab-admin" class="hidden space-y-5 animate-in">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Submitted Forms &amp; Add Video</h1>
+          <p class="text-sm text-[var(--muted-foreground)]">View chefs who filled up the join form, and publish new hotel cooking training videos.</p>
+        </div>
+
+        <!-- Submitted Join Forms Table -->
+        <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-base font-bold">Joined Chef Forms (<span id="forms-count">0</span>)</h2>
+            <button onclick="openEntryForm()" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-medium hover:border-[var(--primary)]">
+              + Open Join Form
+            </button>
+          </div>
+          <div id="forms-table" class="overflow-x-auto"></div>
+        </div>
+
+        <!-- Add New Hotel Cooking Video Form -->
+        <form onsubmit="addNewVideo(event)" class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4">
+          <h2 class="text-base font-bold border-b border-[var(--border)] pb-2.5">Publish New Hotel Cooking Lesson</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="space-y-1 text-xs font-medium text-[var(--muted-foreground)] sm:col-span-2">
+              Lesson Title
+              <input id="nv-title" type="text" required placeholder="e.g. Hotel Tandoori Chicken Marination &amp; Clay Oven Control"
+                class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
+            </label>
+            <label class="space-y-1 text-xs font-medium text-[var(--muted-foreground)]">
+              Hotel Department
+              <select id="nv-category" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
+                <option value="Indian & Tandoor">Indian &amp; Tandoor</option>
+                <option value="Continental & Sauces">Continental &amp; Sauces</option>
+                <option value="Chinese & Wok">Chinese &amp; Wok</option>
+                <option value="Banquet & Bulk Prep">Banquet &amp; Bulk Prep</option>
+                <option value="Bakery & Pastry">Bakery &amp; Pastry</option>
+                <option value="Food Safety & HACCP">Food Safety &amp; HACCP</option>
+              </select>
+            </label>
+            <label class="space-y-1 text-xs font-medium text-[var(--muted-foreground)]">
+              Difficulty Level
+              <select id="nv-level" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+              </select>
+            </label>
+            <label class="space-y-1 text-xs font-medium text-[var(--muted-foreground)]">
+              Executive / Trainer Chef
+              <input id="nv-instructor" type="text" required placeholder="e.g. Chef Laxmi Pun"
+                class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
+            </label>
+            <label class="space-y-1 text-xs font-medium text-[var(--muted-foreground)]">
+              Watch Reward (Points; 10 pts = Rs. 1)
+              <input id="nv-points" type="number" min="50" max="1000" step="10" value="200" required
+                class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm text-[var(--foreground)] tabular focus:outline-none focus:border-[var(--primary)]" />
+            </label>
+            <label class="space-y-1 text-xs font-medium text-[var(--muted-foreground)] sm:col-span-2">
+              Batch Ingredients / Kitchen Specs (comma-separated)
+              <input id="nv-ingredients" type="text" required placeholder="e.g. Chicken Legs 2kg, Hung Curd 400g, Kashmiri Mirch, Mustard Oil, Kasuri Methi"
+                class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
+            </label>
+            <label class="space-y-1 text-xs font-medium text-[var(--muted-foreground)] sm:col-span-2">
+              Short Description
+              <textarea id="nv-desc" rows="2" required placeholder="Explain what chefs will master from this hotel lesson..."
+                class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]"></textarea>
+            </label>
+            <label class="space-y-1 text-xs font-medium text-[var(--muted-foreground)] sm:col-span-2">
+              SOP Steps / Video Slides (one per line)
+              <textarea id="nv-points-list" rows="3" required placeholder="First marination with ginger-garlic, lemon &amp; salt for 20 mins&#10;Second marination using thick hung curd &amp; mustard oil&#10;Cook at high tandoor temp until charred edges &amp; 74°C core"
+                class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]"></textarea>
+            </label>
+            <label class="space-y-1 text-xs font-medium text-[var(--muted-foreground)] sm:col-span-2">
+              SOP Quiz Question
+              <input id="nv-quiz-q" type="text" required placeholder="e.g. Why is hung curd used instead of runny yogurt in tandoori marinade?"
+                class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
+            </label>
+            <label class="space-y-1 text-xs font-medium text-[var(--muted-foreground)]">
+              Correct Answer
+              <input id="nv-quiz-a" type="text" required placeholder="e.g. So the marinade coats meat evenly without dripping off"
+                class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
+            </label>
+            <label class="space-y-1 text-xs font-medium text-[var(--muted-foreground)]">
+              Wrong Answer Option
+              <input id="nv-quiz-b" type="text" required placeholder="e.g. To make the tandoor oven turn cold"
+                class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
+            </label>
+          </div>
+
+          <div class="flex items-center justify-end gap-2 pt-2 border-t border-[var(--border)]">
+            <button type="button" onclick="switchTab('home')" class="px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm font-medium">Cancel</button>
+            <button type="submit" class="px-5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold hover:opacity-90 transition-opacity">Publish Lesson</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav aria-label="Mobile Navigation" class="md:hidden fixed bottom-0 inset-x-0 z-30 border-t border-[var(--border)] bg-card-glass backdrop-blur">
+      <div class="grid grid-cols-4 h-16">
+        <button data-mnav="home" onclick="switchTab('home')" class="mnav-btn flex flex-col items-center justify-center gap-1 text-xs font-medium">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <span>Training</span>
+        </button>
+        <button data-mnav="skills" onclick="switchTab('skills')" class="mnav-btn flex flex-col items-center justify-center gap-1 text-xs font-medium">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg>
+          <span>Profile</span>
+        </button>
+        <button data-mnav="wallet" onclick="switchTab('wallet')" class="mnav-btn flex flex-col items-center justify-center gap-1 text-xs font-medium">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M16 12h.01"/></svg>
+          <span>Wallet</span>
+        </button>
+        <button data-mnav="admin" onclick="switchTab('admin')" class="mnav-btn flex flex-col items-center justify-center gap-1 text-xs font-medium">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+          <span>Forms</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-20 right-4 z-50 hidden max-w-xs rounded-xl border border-[var(--border)] bg-[var(--card)] shadow-lg px-4 py-3 text-xs sm:text-sm font-medium toast-enter"></div>
+
+  <script>
+    const STORAGE_KEY = 'hotelchef_kamao_v1';
+
+    const DEFAULT_VIDEOS = [
+      {
+        id: 'h1',
+        title: 'Hotel Base Gravies: Makhani, Onion-Tomato & White Gravy SOP',
+        category: 'Indian & Tandoor',
+        level: 'Intermediate',
+        instructor: 'Exec. Chef Ramesh Thapa',
+        durationSec: 20,
+        displayDuration: '16:40',
+        servings: '10 kg batch',
+        points: 250,
+        accent: 0,
+        ingredients: ['Tomato 5kg', 'Cashew & Melon Seed 800g', 'Onion 3kg', 'Ginger-Garlic Paste', 'Butter & Cream', 'Whole Garam Masala'],
+        desc: 'Learn how 5-star hotel kitchens prepare consistent master gravies in bulk so every order from Butter Chicken to Paneer Lababdar hits the pass in 6 minutes.',
+        chapters: [
+          'Blanch & simmer tomatoes with cashews and whole spices for silky Makhani base',
+          'Slow-bhuno finely chopped onions until golden oil separates for Chop Masala',
+          'Cool hot gravy fast in shallow trays before storing at 0–4°C labeled with date',
+          'Finish each à-la-carte pan with fresh butter, cream & roasted kasuri methi'
+        ],
+        quiz: {
+          q: 'Why do hotels prepare bulk master gravies instead of grinding from scratch per order?',
+          options: [
+            'For consistent taste and fast 5–7 minute service speed',
+            'So the food loses its aroma before reaching guests',
+            'To avoid ever cleaning the blender',
+            'Because spices cannot be cooked twice'
+          ],
+          answer: 0
+        }
+      },
+      {
+        id: 'h2',
+        title: '5 French Mother Sauces & Pan Reductions (Hotel Standard)',
+        category: 'Continental & Sauces',
+        level: 'Intermediate',
+        instructor: 'Chef Bikram Gurung',
+        durationSec: 20,
+        displayDuration: '15:10',
+        servings: '2 L batch',
+        points: 240,
+        accent: 1,
+        ingredients: ['Butter & Flour (Roux)', 'Warm Milk', 'Chicken/Veg Stock', 'Egg Yolks', 'Lemon & Herbs'],
+        desc: 'Master Béchamel, Velouté, Espagnole, Tomato, and Hollandaise — the exact foundation behind every hotel continental menu.',
+        chapters: [
+          'Cook equal parts butter and flour (1:1 roux) to eliminate raw flour taste',
+          'Whisk warm milk or stock slowly into roux for a lump-free velvety coat',
+          'Hold delicate Hollandaise strictly between 55–62°C so egg yolks never split',
+          'Test nappé consistency by coating the back of a wooden spoon cleanly'
+        ],
+        quiz: {
+          q: 'What is the standard ratio of butter to flour in a classic French roux?',
+          options: [
+            '1:1 by weight (equal parts butter and flour)',
+            '10:1 water to flour',
+            'Only oil with cold sugar',
+            '5 parts salt to 1 part butter'
+          ],
+          answer: 0
+        }
+      },
+      {
+        id: 'h3',
+        title: 'High-Flame Chinese Wok: Hotel Fried Rice & Manchurian',
+        category: 'Chinese & Wok',
+        level: 'Beginner',
+        instructor: 'Chef Kiran Tamang',
+        durationSec: 18,
+        displayDuration: '12:30',
+        servings: '10 portions',
+        points: 200,
+        accent: 2,
+        ingredients: ['Day-Old Steamed Rice', 'Soy & Oyster Sauce', 'White Pepper', 'Spring Onion', 'Sesame Oil', 'Garlic-Ginger'],
+        desc: 'Achieve smoky restaurant wok hei flavor, non-sticky hotel fried rice grains, and glossy balanced sauces during peak dinner rush.',
+        chapters: [
+          'Use chilled, dry day-old rice so grains separate cleanly under high flame',
+          'Heat wok until smoking lightly before swirling oil around the rim',
+          'Add sauces along the hot wok wall — never dump directly onto cold food',
+          'Finish with toasted sesame oil and green spring onions off the flame'
+        ],
+        quiz: {
+          q: 'Why do hotel chefs prefer chilled day-old rice for fried rice?',
+          options: [
+            'Less surface moisture keeps every grain separate and non-mushy',
+            'Because hot wet rice cooks faster into porridge',
+            'To avoid using a wok burner completely',
+            'So the rice turns sweet like dessert'
+          ],
+          answer: 0
+        }
+      },
+      {
+        id: 'h4',
+        title: 'Banquet & Bulk Prep: Cooking Curry & Dal for 100+ Guests',
+        category: 'Banquet & Bulk Prep',
+        level: 'Advanced',
+        instructor: 'Exec. Chef Mohan Rai',
+        durationSec: 22,
+        displayDuration: '18:20',
+        servings: '100 guests',
+        points: 320,
+        accent: 3,
+        ingredients: ['Recipe Scale Sheet', 'Lagan / Stockpot', 'Bulk Spice Mix', 'Chafing Dishes', 'Food Thermometer'],
+        desc: 'Scale recipes accurately without over-salting, manage oven/burner timing, control food cost, and keep buffet dishes hot and fresh for 100+ guests.',
+        chapters: [
+          'Never multiply salt & red chili linearly — start at 75% and taste to adjust',
+          'Pre-portion every spice & garnish tray before lighting the banquet lagan',
+          'Hold hot buffet chafers at 63°C or higher to stay safe and appetizing',
+          'Use batch finishing (cook in 2 rounds) so vegetables stay crisp and vibrant'
+        ],
+        quiz: {
+          q: 'When scaling a 10-guest curry recipe up to 100 guests, what should you do with salt and chili?',
+          options: [
+            'Start around 75% and adjust after tasting instead of blindly multiplying 10×',
+            'Multiply salt by 20× to be safe',
+            'Skip tasting completely until guests eat',
+            'Add all salt only into cold serving plates'
+          ],
+          answer: 0
+        }
+      },
+      {
+        id: 'h5',
+        title: 'Hotel Breakfast Bakery: Flaky Croissant & Pastry Basics',
+        category: 'Bakery & Pastry',
+        level: 'Intermediate',
+        instructor: 'Pastry Chef Pooja Shrestha',
+        durationSec: 20,
+        displayDuration: '17:05',
+        servings: '48 pastries',
+        points: 260,
+        accent: 4,
+        ingredients: ['Strong Bread Flour', '84% Fat Cold Butter Block', 'Fresh Yeast', 'Milk & Sugar', 'Egg Wash'],
+        desc: 'Control dough temperature, laminate butter layers cleanly, and proof croissants properly for golden honeycomb hotel breakfast baskets.',
+        chapters: [
+          'Keep dough and butter block cold (12–15°C) so butter never melts into dough',
+          'Perform clean book/letter folds with 20-min chiller rests between turns',
+          'Proof shaped croissants gently at 26°C — too hot leaks butter out onto trays',
+          'Bake at 200°C with light egg wash for crisp glossy golden lamination'
+        ],
+        quiz: {
+          q: 'Why must laminated croissant dough be chilled between folds?',
+          options: [
+            'To keep butter layers solid and separate for flaky honeycomb texture',
+            'So the yeast dies permanently',
+            'To make the butter completely melt into liquid',
+            'To turn croissants into flat crackers'
+          ],
+          answer: 0
+        }
+      },
+      {
+        id: 'h6',
+        title: 'HACCP Kitchen Hygiene, Danger Zone & Color-Coded Boards',
+        category: 'Food Safety & HACCP',
+        level: 'Beginner',
+        instructor: 'Chef Sunita KC',
+        durationSec: 18,
+        displayDuration: '11:45',
+        servings: 'Mandatory SOP',
+        points: 220,
+        accent: 5,
+        ingredients: ['Red/Blue/Green/Yellow Boards', 'Probe Thermometer', 'FIFO Date Labels', 'Sanitizer Spray', 'Gloves & Hairnet'],
+        desc: 'Essential 5-star hotel & Gulf/international kitchen safety certification basics: prevent cross-contamination, track fridge temps, and master FIFO rotation.',
+        chapters: [
+          'Color-code boards: Red (raw meat), Blue (fish), Yellow (poultry), Green (produce)',
+          'Keep food out of the Danger Zone (5°C to 60°C) where bacteria multiply fast',
+          'Follow FIFO (First In, First Out) with clear date & expiry stickers on every tub',
+          'Sanitize hands & surfaces 20 sec before switching from raw prep to ready food'
+        ],
+        quiz: {
+          q: 'Which chopping board color is used for raw vegetables and fruits in hotel kitchens?',
+          options: [
+            'Red',
+            'Green',
+            'Raw poultry Yellow',
+            'Any unwashed board'
+          ],
+          answer: 1
+        }
+      }
+    ];
+
+    const CATEGORIES = ['All', 'Indian & Tandoor', 'Continental & Sauces', 'Chinese & Wok', 'Banquet & Bulk Prep', 'Bakery & Pastry', 'Food Safety & HACCP'];
+
+    function defaultState() {
+      return {
+        profile: null,
+        joinedMembers: [],
+        points: 0,
+        totalEarnedPoints: 0,
+        pendingRs: 0,
+        streakDays: 1,
+        completedIds: [],
+        quizPassedIds: [],
+        referralCount: 0,
+        selectedCategory: 'All',
+        payoutMethod: 'eSewa',
+        videos: DEFAULT_VIDEOS,
+        transactions: []
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          ...defaultState(),
+          ...parsed,
+          videos: Array.isArray(parsed.videos) && parsed.videos.length ? parsed.videos : DEFAULT_VIDEOS,
+          joinedMembers: Array.isArray(parsed.joinedMembers) ? parsed.joinedMembers : []
+        };
+      } catch {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    let state = loadState();
+    let activeTab = 'home';
+    let currentVideo = null;
+    let isPlaying = false;
+    let watchElapsed = 0;
+    let maxReached = 0;
+    let playbackSpeed = 1;
+    let selectedQuizOption = null;
+    let quizCorrect = false;
+    let quizAttempted = false;
+    let animFrame = null;
+    let lastTs = 0;
+    let toastTimer = null;
+
+    function fmtRs(pts) {
+      return 'Rs. ' + (pts / 10).toFixed(2);
+    }
+
+    function fmtTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}:${r.toString().padStart(2, '0')}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function showToast(msg, type = 'info') {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = 'fixed top-20 right-4 z-50 max-w-xs rounded-xl border px-4 py-3 text-xs sm:text-sm font-medium shadow-lg toast-enter bg-[var(--card)]';
+      if (type === 'success') el.classList.add('border-[var(--success)]', 'text-[var(--success)]');
+      else if (type === 'error') el.classList.add('border-[var(--error)]', 'text-[var(--error)]');
+      else el.classList.add('border-[var(--border)]', 'text-[var(--foreground)]');
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function getChartColor(index) {
+      const styles = getComputedStyle(document.documentElement);
+      const keys = ['--chart-1', '--chart-2', '--chart-3', '--chart-4', '--chart-5', '--chart-6'];
+      return styles.getPropertyValue(keys[index % keys.length]).trim() || styles.getPropertyValue('--primary').trim() || '#f97316';
+    }
+
+    function getVar(name, fallback) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+    }
+
+    /* ===================== ENTRY / JOIN FORM FLOW ===================== */
+    function openEntryForm() {
+      pauseVideo();
+      document.getElementById('app').classList.add('hidden');
+      document.getElementById('entry-screen').classList.remove('hidden');
+
+      if (state.profile) {
+        document.getElementById('jf-name').value = state.profile.name || '';
+        document.getElementById('jf-phone').value = state.profile.phone || '';
+        document.getElementById('jf-city').value = state.profile.city || '';
+        document.getElementById('jf-level').value = state.profile.level || 'Kitchen Helper / Beginner';
+        document.getElementById('jf-dept').value = state.profile.dept || 'All Departments';
+        document.getElementById('jf-email').value = state.profile.email || '';
+        document.getElementById('jf-ref').value = state.profile.ref || '';
+        document.getElementById('jf-agree').checked = true;
+        document.getElementById('returning-name').textContent = state.profile.name;
+        document.getElementById('returning-notice').classList.remove('hidden');
+      } else {
+        document.getElementById('returning-notice').classList.add('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function enterMainApp() {
+      document.getElementById('entry-screen').classList.add('hidden');
+      document.getElementById('app').classList.remove('hidden');
+      updateHeader();
+      renderHome();
+      switchTab('home');
+    }
+
+    function submitJoinForm(e) {
+      e.preventDefault();
+      const name = document.getElementById('jf-name').value.trim();
+      const phone = document.getElementById('jf-phone').value.trim();
+      const city = document.getElementById('jf-city').value.trim();
+      const level = document.getElementById('jf-level').value;
+      const dept = document.getElementById('jf-dept').value;
+      const email = document.getElementById('jf-email').value.trim();
+      const ref = document.getElementById('jf-ref').value.trim().toUpperCase();
+
+      if (!name || !phone || !city) {
+        showToast('Please fill all required fields.', 'error');
+        return;
+      }
+
+      const isFirstJoin = !state.profile;
+      const nowDate = new Date().toLocaleDateString();
+
+      state.profile = { name, phone, city, level, dept, email, ref, joinedAt: nowDate };
+      state.joinedMembers.unshift({ id: 'm_' + Date.now(), name, phone, city, level, dept, date: nowDate });
+
+      if (dept !== 'All Departments' && CATEGORIES.includes(dept)) {
+        state.selectedCategory = dept;
+      }
+
+      if (isFirstJoin) {
+        state.points += 200;
+        state.totalEarnedPoints += 200;
+        state.transactions.unshift({
+          id: 'join_' + Date.now(),
+          type: 'earn',
+          title: 'Registration Welcome Bonus',
+          detail: `Form fill-up completed (${dept})`,
+          points: 200,
+          date: nowDate
+        });
+        showToast(`Welcome ${name}! +Rs. 20 (200 pts) join bonus added.`, 'success');
+      } else {
+        showToast(`Profile updated for ${name}!`, 'success');
+      }
+
+      saveState();
+      enterMainApp();
+    }
+
+    /* ===================== APP HEADER & NAV ===================== */
+    function updateHeader() {
+      document.getElementById('header-balance').textContent = fmtRs(state.points);
+      if (state.profile) {
+        document.getElementById('header-welcome').textContent = `${state.profile.name} • ${state.profile.dept}`;
+        document.getElementById('hero-dept-tag').textContent = `Welcome, ${state.profile.name} • ${state.profile.level}`;
+      } else {
+        document.getElementById('header-welcome').textContent = 'Hotel Cooking Academy';
+        document.getElementById('hero-dept-tag').textContent = 'Welcome to HotelChef Kamao';
+      }
+    }
+
+    function switchTab(tab) {
+      if (activeTab === 'watch' && tab !== 'watch') {
+        pauseVideo();
+      }
+      activeTab = tab;
+      ['home', 'watch', 'skills', 'wallet', 'admin'].forEach(id => {
+        document.getElementById('tab-' + id).classList.toggle('hidden', id !== tab);
+      });
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === tab || (tab === 'watch' && btn.dataset.nav === 'home');
+        btn.className = `nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${active ? 'bg-primary-soft text-[var(--primary)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)]'}`;
+      });
+      document.querySelectorAll('.mnav-btn').forEach(btn => {
+        const active = btn.dataset.mnav === tab || (tab === 'watch' && btn.dataset.mnav === 'home');
+        btn.className = `mnav-btn flex flex-col items-center justify-center gap-1 text-xs font-medium ${active ? 'text-[var(--primary)]' : 'text-[var(--muted-foreground)]'}`;
+      });
+
+      if (tab === 'home') renderHome();
+      if (tab === 'skills') renderSkills();
+      if (tab === 'wallet') renderWallet();
+      if (tab === 'admin') renderFormsTable();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ===================== HOME / VIDEO FEED ===================== */
+    function renderHome() {
+      updateHeader();
+      document.getElementById('stat-completed').textContent = `${state.completedIds.length} / ${state.videos.length}`;
+      document.getElementById('stat-points').textContent = `${state.points.toLocaleString()} pts`;
+      document.getElementById('stat-available').textContent = `Rs. ${Math.floor(state.points / 10)}`;
+
+      const bar = document.getElementById('category-bar');
+      bar.innerHTML = CATEGORIES.map(cat => {
+        const active = state.selectedCategory === cat;
+        const safeCat = cat.replace(/'/g, "\\'");
+        return `<button onclick="setCategory('${safeCat}')" class="px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 border transition-colors ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]'}">${escapeHtml(cat)}</button>`;
+      }).join('');
+
+      renderVideos();
+    }
+
+    function setCategory(cat) {
+      state.selectedCategory = cat;
+      saveState();
+      renderHome();
+    }
+
+    function thumbSvg(video) {
+      const idx = (video.accent ?? 0) % 6;
+      const icons = [
+        // Hotel handi / gravy pot
+        `<path d="M26 44 H94 V58 C94 72 82 78 60 78 C38 78 26 72 26 58 Z" fill="currentColor" opacity="0.24"/><ellipse cx="60" cy="44" rx="34" ry="8" fill="currentColor" opacity="0.18"/><path d="M46 31 C44 24 49 21 47 15 M60 30 C58 23 63 20 61 14 M74 31 C72 24 77 21 75 15" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+        // Sauce whisk / pan
+        `<path d="M22 48 H76 C76 66 64 74 49 74 C34 74 22 66 22 48 Z" fill="currentColor" opacity="0.24"/><line x1="74" y1="50" x2="102" y2="38" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="44" cy="34" r="6" fill="currentColor" opacity="0.35"/><circle cx="58" cy="27" r="4" fill="currentColor" opacity="0.5"/>`,
+        // Wok & flame
+        `<path d="M20 46 Q60 88 100 46" fill="currentColor" opacity="0.22"/><line x1="16" y1="46" x2="104" y2="46" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M56 36 C50 28 54 18 60 14 C64 22 72 26 66 36 Z" fill="currentColor" opacity="0.65"/>`,
+        // Banquet chafing / serving dome
+        `<rect x="18" y="60" width="84" height="10" rx="4" fill="currentColor" opacity="0.35"/><path d="M24 60 C24 36 40 24 60 24 C80 24 96 36 96 60 Z" fill="currentColor" opacity="0.22"/><circle cx="60" cy="21" r="5" fill="currentColor"/>`,
+        // Croissant / bakery
+        `<path d="M26 62 C26 38 42 26 60 26 C78 26 94 38 94 62 Q78 52 60 54 Q42 52 26 62 Z" fill="currentColor" opacity="0.28"/><path d="M46 29 L42 54 M60 26 L60 54 M74 29 L78 54" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>`,
+        // HACCP shield check
+        `<path d="M60 16 L88 28 V48 C88 64 76 74 60 80 C44 74 32 64 32 48 V28 Z" fill="currentColor" opacity="0.22"/><path d="M48 48 L56 56 L74 38" stroke="currentColor" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
+      ];
+      return `<svg viewBox="0 0 120 90" class="w-full h-full" preserveAspectRatio="xMidYMid meet">${icons[idx]}</svg>`;
+    }
+
+    function renderVideos() {
+      const q = (document.getElementById('search-input').value || '').trim().toLowerCase();
+      const filtered = state.videos.filter(v => {
+        const matchCat = state.selectedCategory === 'All' || v.category === state.selectedCategory;
+        const matchQ = !q ||
+          v.title.toLowerCase().includes(q) ||
+          v.category.toLowerCase().includes(q) ||
+          v.instructor.toLowerCase().includes(q) ||
+          (v.ingredients || []).some(ing => ing.toLowerCase().includes(q));
+        return matchCat && matchQ;
+      });
+
+      const grid = document.getElementById('video-grid');
+      const empty = document.getElementById('empty-videos');
+      if (!filtered.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(v => {
+        const done = state.completedIds.includes(v.id);
+        const color = getChartColor(v.accent ?? 0);
+        return `
+          <article onclick="openVideo('${v.id}')" class="group cursor-pointer rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden hover-border-primary transition-all flex flex-col">
+            <div class="relative aspect-video bg-[var(--content)] border-b border-[var(--border)] flex items-center justify-center p-4" style="color:${color}">
+              <div class="w-full h-full transition-transform duration-300 group-hover:scale-105">${thumbSvg(v)}</div>
+              <div class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-card-glass border border-[var(--border)] text-xs font-medium text-[var(--foreground)] tabular">${escapeHtml(v.displayDuration)}</div>
+              <div class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-card-glass border border-[var(--border)] text-xs font-semibold tabular ${done ? 'text-[var(--success)]' : 'text-[var(--primary)]'}">
+                ${done ? '✓ Earned' : `+Rs. ${(v.points / 10).toFixed(0)}`}
+              </div>
+              <div class="absolute inset-0 m-auto w-11 h-11 rounded-full bg-card-glass border border-[var(--border)] text-[var(--foreground)] flex items-center justify-center opacity-90 group-hover:bg-[var(--primary)] group-hover:text-[var(--primary-foreground)] group-hover:border-[var(--primary)] transition-colors">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="ml-0.5"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              </div>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+                  <span class="font-medium text-[var(--foreground)]">${escapeHtml(v.category)}</span>
+                  <span>${escapeHtml(v.level)}</span>
+                </div>
+                <h3 class="text-sm font-bold leading-snug line-clamp-2 group-hover:text-[var(--primary)] transition-colors">${escapeHtml(v.title)}</h3>
+              </div>
+              <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--border)]">
+                <span class="truncate">${escapeHtml(v.instructor)}</span>
+                <span class="font-semibold tabular shrink-0 text-[var(--success)]">+${v.points} pts</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openFeaturedVideo() {
+      const next = state.videos.find(v => !state.completedIds.includes(v.id)) || state.videos[0];
+      if (next) openVideo(next.id);
+    }
+
+    /* ===================== WATCH PLAYER ===================== */
+    function openVideo(id) {
+      const v = state.videos.find(item => item.id === id);
+      if (!v) return;
+      pauseVideo();
+      currentVideo = v;
+      watchElapsed = state.completedIds.includes(v.id) ? v.durationSec : 0;
+      maxReached = watchElapsed;
+      playbackSpeed = 1;
+      selectedQuizOption = null;
+      quizCorrect = state.quizPassedIds.includes(v.id);
+      quizAttempted = quizCorrect;
+
+      document.getElementById('watch-title').textContent = v.title;
+      document.getElementById('watch-desc').textContent = v.desc;
+      document.getElementById('watch-category').textContent = v.category;
+      document.getElementById('watch-level').textContent = v.level;
+      document.getElementById('watch-instructor').textContent = v.instructor;
+      document.getElementById('watch-servings').textContent = v.servings || '';
+      document.getElementById('watch-reward-pill').textContent = state.completedIds.includes(v.id)
+        ? 'Already Earned'
+        : `Reward: +${v.points} pts (Rs. ${(v.points / 10).toFixed(0)})`;
+      document.getElementById('claim-base-pts').textContent = `+${v.points} pts`;
+      document.getElementById('player-time-total').textContent = fmtTime(v.durationSec);
+      document.getElementById('player-speed-btn').textContent = '1x Speed';
+
+      const ingList = v.ingredients || [];
+      document.getElementById('watch-ingredients').innerHTML = ingList.length
+        ? ingList.map(item => `<li class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]">${escapeHtml(item)}</li>`).join('')
+        : `<li class="text-[var(--muted-foreground)]">See SOP steps below.</li>`;
+
+      renderChapters();
+      renderUpNext();
+      renderQuizState();
+      updatePlayerUI();
+      switchTab('watch');
+      requestAnimationFrame(drawLessonCanvas);
+    }
+
+    function exitWatch() {
+      pauseVideo();
+      switchTab('home');
+    }
+
+    function renderChapters() {
+      if (!currentVideo) return;
+      const chapterIdx = Math.min(
+        currentVideo.chapters.length - 1,
+        Math.floor((watchElapsed / currentVideo.durationSec) * currentVideo.chapters.length)
+      );
+      document.getElementById('watch-chapters').innerHTML = currentVideo.chapters.map((ch, i) => {
+        const active = i === chapterIdx;
+        const passed = i < chapterIdx || watchElapsed >= currentVideo.durationSec;
+        return `
+          <li class="p-2.5 rounded-lg border transition-colors flex items-start gap-2.5 ${active ? 'border-[var(--primary)] bg-primary-tint' : 'border-[var(--border)] bg-[var(--content)]'}">
+            <span class="w-5 h-5 rounded-full text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${passed ? 'bg-[var(--success)] text-white' : active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]'}">${passed ? '✓' : i + 1}</span>
+            <span class="leading-snug">${escapeHtml(ch)}</span>
+          </li>
+        `;
+      }).join('');
+    }
+
+    function renderUpNext() {
+      const others = state.videos.filter(v => v.id !== currentVideo.id).slice(0, 4);
+      document.getElementById('up-next-list').innerHTML = others.map(v => {
+        const done = state.completedIds.includes(v.id);
+        return `
+          <button onclick="openVideo('${v.id}')" class="w-full text-left p-2.5 rounded-xl border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition-colors flex items-start justify-between gap-3">
+            <div class="min-w-0 space-y-1">
+              <div class="text-xs font-semibold line-clamp-2 leading-snug">${escapeHtml(v.title)}</div>
+              <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(v.category)} &bull; ${escapeHtml(v.displayDuration)}</div>
+            </div>
+            <span class="text-xs font-semibold tabular shrink-0 ${done ? 'text-[var(--success)]' : 'text-[var(--primary)]'}">${done ? '✓' : `+Rs.${(v.points/10).toFixed(0)}`}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function togglePlay() {
+      if (!currentVideo) return;
+      if (watchElapsed >= currentVideo.durationSec) watchElapsed = 0;
+      isPlaying = !isPlaying;
+      updatePlayerUI();
+      if (isPlaying) {
+        lastTs = performance.now();
+        animFrame = requestAnimationFrame(tickPlayer);
+      } else {
+        cancelAnimationFrame(animFrame);
+      }
+    }
+
+    function pauseVideo() {
+      isPlaying = false;
+      cancelAnimationFrame(animFrame);
+      if (currentVideo) updatePlayerUI();
+    }
+
+    function cycleSpeed() {
+      const speeds = [1, 2, 4];
+      playbackSpeed = speeds[(speeds.indexOf(playbackSpeed) + 1) % speeds.length];
+      document.getElementById('player-speed-btn').textContent = `${playbackSpeed}x Speed`;
+    }
+
+    function restartVideo() {
+      watchElapsed = 0;
+      isPlaying = true;
+      lastTs = performance.now();
+      updatePlayerUI();
+      cancelAnimationFrame(animFrame);
+      animFrame = requestAnimationFrame(tickPlayer);
+    }
+
+    function fastForwardToEnd() {
+      if (!currentVideo) return;
+      watchElapsed = currentVideo.durationSec;
+      maxReached = currentVideo.durationSec;
+      isPlaying = false;
+      cancelAnimationFrame(animFrame);
+      updatePlayerUI();
+      renderChapters();
+      renderQuizState();
+      showToast('Hotel lesson finished! Pass the SOP quiz or claim reward.', 'success');
+    }
+
+    function tickPlayer(ts) {
+      if (!isPlaying || !currentVideo) return;
+      const dt = Math.min(0.1, (ts - lastTs) / 1000);
+      lastTs = ts;
+      watchElapsed = Math.min(currentVideo.durationSec, watchElapsed + dt * playbackSpeed);
+      maxReached = Math.max(maxReached, watchElapsed);
+
+      updatePlayerUI();
+      renderChapters();
+
+      if (watchElapsed >= currentVideo.durationSec) {
+        isPlaying = false;
+        renderQuizState();
+        showToast('100% watched! Reward unlocked below.', 'success');
+        updatePlayerUI();
+        return;
+      }
+      animFrame = requestAnimationFrame(tickPlayer);
+    }
+
+    function updatePlayerUI() {
+      if (!currentVideo) return;
+      const pct = Math.min(100, Math.round((watchElapsed / currentVideo.durationSec) * 100));
+      const chIdx = Math.min(
+        currentVideo.chapters.length - 1,
+        Math.floor((watchElapsed / currentVideo.durationSec) * currentVideo.chapters.length)
+      );
+
+      document.getElementById('player-progress-bar').style.width = `${pct}%`;
+      document.getElementById('player-time-now').textContent = fmtTime(watchElapsed);
+      document.getElementById('player-status-badge').textContent = `${pct}% watched`;
+      document.getElementById('player-chapter-label').textContent = `SOP ${chIdx + 1} / ${currentVideo.chapters.length}`;
+      document.getElementById('player-caption').textContent = currentVideo.chapters[chIdx];
+      document.getElementById('toggle-btn-label').textContent = isPlaying ? 'Pause' : (watchElapsed >= currentVideo.durationSec ? 'Replay Lesson' : 'Play Lesson');
+      document.getElementById('player-center-btn').classList.toggle('hidden', isPlaying);
+      document.getElementById('player-verified-text').textContent = maxReached >= currentVideo.durationSec
+        ? 'Verified 100% — Reward ready!'
+        : `Watching (${pct}%) — finish to unlock reward`;
+
+      drawLessonCanvas();
+    }
+
+    function drawLessonCanvas() {
+      const canvas = document.getElementById('lesson-canvas');
+      if (!canvas || !currentVideo) return;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const w = rect.width;
+      const h = rect.height;
+      const accent = getChartColor(currentVideo.accent ?? 0);
+      const fg = getVar('--foreground', '#e5e7eb');
+      const muted = getVar('--muted-foreground', '#9ca3af');
+      const cardBg = getVar('--card', '#111827');
+      const border = getVar('--border', '#374151');
+      const contentBg = getVar('--content', '#0f172a');
+
+      ctx.fillStyle = contentBg;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.save();
+      ctx.globalAlpha = 0.14;
+      const grad = ctx.createRadialGradient(w * 0.25, h * 0.35, 10, w * 0.25, h * 0.35, w * 0.65);
+      grad.addColorStop(0, accent);
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+      ctx.restore();
+
+      const pct = currentVideo.durationSec ? watchElapsed / currentVideo.durationSec : 0;
+      const chIdx = Math.min(currentVideo.chapters.length - 1, Math.floor(pct * currentVideo.chapters.length));
+
+      // Animated steam waves + hotel cooking cloche/pot visual
+      const cx = w * 0.81;
+      const cy = h * 0.58;
+      const potR = Math.max(26, Math.min(54, w * 0.068));
+
+      for (let i = -1; i <= 1; i++) {
+        const sx = cx + i * (potR * 0.45);
+        const shift = Math.sin(watchElapsed * 2.6 + i * 1.4) * 5;
+        ctx.save();
+        ctx.strokeStyle = accent;
+        ctx.globalAlpha = isPlaying ? 0.72 : 0.4;
+        ctx.lineWidth = 3;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(sx, cy - potR * 0.48);
+        ctx.quadraticCurveTo(sx + shift, cy - potR * 0.9, sx - shift * 0.6, cy - potR * 1.28);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      ctx.fillStyle = accent;
+      ctx.globalAlpha = 0.22;
+      ctx.beginPath();
+      ctx.roundRect(cx - potR, cy - potR * 0.2, potR * 2, potR * 0.92, [4, 4, 20, 20]);
+      ctx.fill();
+      ctx.globalAlpha = 0.9;
+      ctx.fillStyle = accent;
+      ctx.beginPath();
+      ctx.roundRect(cx - potR * 1.15, cy - potR * 0.26, potR * 2.3, 6, 3);
+      ctx.fill();
+
+      const totalSteps = currentVideo.chapters.length;
+      const dotGap = 14;
+      const dotsStart = cx - ((totalSteps - 1) * dotGap) / 2;
+      for (let i = 0; i < totalSteps; i++) {
+        ctx.beginPath();
+        ctx.arc(dotsStart + i * dotGap, cy + potR * 1.05, 4, 0, Math.PI * 2);
+        ctx.fillStyle = i <= chIdx ? accent : border;
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      ctx.fillStyle = accent;
+      ctx.font = `600 ${Math.max(12, Math.round(w * 0.02))}px sans-serif`;
+      ctx.fillText(`${currentVideo.category.toUpperCase()}  •  SOP ${chIdx + 1}`, Math.max(20, w * 0.06), h * 0.34);
+
+      ctx.fillStyle = fg;
+      const titleSize = Math.max(15, Math.round(w * 0.036));
+      ctx.font = `700 ${titleSize}px sans-serif`;
+      const maxTextW = w * 0.59;
+      const words = currentVideo.chapters[chIdx].split(' ');
+      let lines = [];
+      let line = '';
+      for (const word of words) {
+        const test = line ? `${line} ${word}` : word;
+        if (ctx.measureText(test).width > maxTextW && line) {
+          lines.push(line);
+          line = word;
+        } else {
+          line = test;
+        }
+      }
+      if (line) lines.push(line);
+      lines = lines.slice(0, 3);
+      lines.forEach((ln, idx) => {
+        ctx.fillText(ln, Math.max(20, w * 0.06), h * 0.45 + idx * (titleSize * 1.28));
+      });
+
+      ctx.fillStyle = muted;
+      ctx.font = `500 ${Math.max(12, Math.round(w * 0.019))}px sans-serif`;
+      ctx.fillText(`Trained by ${currentVideo.instructor} (${currentVideo.servings || 'Hotel SOP'})`, Math.max(20, w * 0.06), h * 0.78);
+
+      ctx.fillStyle = cardBg;
+      ctx.fillRect(0, h - 4, w, 4);
+      ctx.fillStyle = accent;
+      ctx.fillRect(0, h - 4, w * pct, 4);
+    }
+
+    function renderQuizState() {
+      if (!currentVideo) return;
+      const unlocked = maxReached >= currentVideo.durationSec;
+      const alreadyDone = state.completedIds.includes(currentVideo.id);
+      const badge = document.getElementById('quiz-lock-badge');
+      const body = document.getElementById('quiz-body');
+      const claimBtn = document.getElementById('claim-btn');
+
+      if (!unlocked) {
+        badge.textContent = 'Locked';
+        badge.className = 'px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] text-xs font-medium shrink-0 text-[var(--muted-foreground)]';
+        body.classList.add('hidden');
+        claimBtn.disabled = true;
+        claimBtn.textContent = 'Finish Video First';
+        return;
+      }
+
+      badge.textContent = alreadyDone ? 'Claimed ✓' : 'Unlocked!';
+      badge.className = 'px-2.5 py-1 rounded-md border border-success-soft bg-success-soft text-xs font-semibold shrink-0 text-[var(--success)]';
+      body.classList.remove('hidden');
+
+      document.getElementById('quiz-question').textContent = currentVideo.quiz.q;
+      document.getElementById('quiz-options').innerHTML = currentVideo.quiz.options.map((opt, idx) => {
+        let cls = 'border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)]';
+        if (quizAttempted && idx === currentVideo.quiz.answer) {
+          cls = 'border-[var(--success)] bg-success-soft text-[var(--success)] font-semibold';
+        } else if (quizAttempted && idx === selectedQuizOption && idx !== currentVideo.quiz.answer) {
+          cls = 'border-[var(--error)] bg-error-soft text-[var(--error)]';
+        }
+        return `<button type="button" onclick="answerQuiz(${idx})" ${alreadyDone ? 'disabled' : ''} class="text-left px-3 py-2.5 rounded-lg border text-xs sm:text-sm transition-colors ${cls}">${escapeHtml(opt)}</button>`;
+      }).join('');
+
+      const fb = document.getElementById('quiz-feedback');
+      if (quizAttempted) {
+        fb.classList.remove('hidden');
+        if (quizCorrect) {
+          fb.className = 'p-3 rounded-lg border border-success-soft bg-success-soft text-[var(--success)] text-xs sm:text-sm font-medium';
+          fb.textContent = alreadyDone
+            ? 'You completed this hotel training module and claimed your reward!'
+            : 'Correct answer! +50 bonus SOP quiz points unlocked.';
+        } else {
+          fb.className = 'p-3 rounded-lg border border-error-soft bg-error-soft text-[var(--error)] text-xs sm:text-sm font-medium';
+          fb.textContent = 'Not quite — you can still claim your video watch reward below.';
+        }
+      } else {
+        fb.classList.add('hidden');
+      }
+
+      if (alreadyDone) {
+        claimBtn.disabled = true;
+        claimBtn.textContent = 'Reward Claimed ✓';
+      } else {
+        claimBtn.disabled = false;
+        const totalPts = currentVideo.points + (quizCorrect ? 50 : 0);
+        claimBtn.textContent = `Claim +${totalPts} pts (Rs. ${(totalPts / 10).toFixed(1)})`;
+      }
+    }
+
+    function answerQuiz(idx) {
+      if (!currentVideo || state.completedIds.includes(currentVideo.id)) return;
+      selectedQuizOption = idx;
+      quizAttempted = true;
+      quizCorrect = idx === currentVideo.quiz.answer;
+      renderQuizState();
+    }
+
+    function claimReward() {
+      if (!currentVideo || state.completedIds.includes(currentVideo.id)) return;
+      const bonus = quizCorrect ? 50 : 0;
+      const total = currentVideo.points + bonus;
+      state.points += total;
+      state.totalEarnedPoints += total;
+      state.completedIds.push(currentVideo.id);
+      if (quizCorrect && !state.quizPassedIds.includes(currentVideo.id)) {
+        state.quizPassedIds.push(currentVideo.id);
+      }
+      state.transactions.unshift({
+        id: 'tx_' + Date.now(),
+        type: 'earn',
+        title: currentVideo.title,
+        detail: bonus ? `Hotel lesson (+${currentVideo.points}) + Quiz (+50)` : 'Hotel lesson reward',
+        points: total,
+        date: new Date().toLocaleDateString()
+      });
+      saveState();
+      updateHeader();
+      renderQuizState();
+      renderUpNext();
+      document.getElementById('watch-reward-pill').textContent = 'Already Earned';
+      showToast(`Earned +${total} pts (Rs. ${(total / 10).toFixed(2)})!`, 'success');
+    }
+
+    /* ===================== PROFILE & SKILLS ===================== */
+    function renderSkills() {
+      updateHeader();
+      if (state.profile) {
+        document.getElementById('prof-name').textContent = state.profile.name;
+        document.getElementById('prof-level').textContent = state.profile.level;
+        document.getElementById('prof-dept').textContent = `Dept: ${state.profile.dept}`;
+        document.getElementById('prof-phone').textContent = `Phone: ${state.profile.phone}`;
+        document.getElementById('prof-city').textContent = `City: ${state.profile.city}`;
+      }
+
+      const xp = state.totalEarnedPoints;
+      const rank = xp >= 1200 ? 'Executive Chef' : xp >= 750 ? 'Sous Chef' : xp >= 400 ? 'Commis I' : xp >= 200 ? 'Commis III' : 'Kitchen Trainee';
+      document.getElementById('skills-level-badge').textContent = `Hotel Rank: ${rank}`;
+      document.getElementById('skill-stat-videos').textContent = state.completedIds.length;
+      document.getElementById('skill-stat-quizzes').textContent = state.quizPassedIds.length;
+      document.getElementById('skill-stat-xp').textContent = xp.toLocaleString();
+      document.getElementById('skill-stat-streak').textContent = `${state.streakDays} day${state.streakDays > 1 ? 's' : ''}`;
+
+      const cats = CATEGORIES.slice(1);
+      document.getElementById('mastery-bars').innerHTML = cats.map((cat, i) => {
+        const list = state.videos.filter(v => v.category === cat);
+        const done = list.filter(v => state.completedIds.includes(v.id)).length;
+        const pct = list.length ? Math.round((done / list.length) * 100) : 0;
+        const color = getChartColor(i);
+        return `
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs sm:text-sm">
+              <span class="font-medium">${escapeHtml(cat)}</span>
+              <span class="text-[var(--muted-foreground)] tabular">${done}/${list.length} (${pct}%)</span>
+            </div>
+            <div class="h-2.5 rounded-full bg-[var(--content)] border border-[var(--border)] overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-300" style="width:${pct}%;background:${color}"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const completed = state.videos.filter(v => state.completedIds.includes(v.id));
+      const box = document.getElementById('completed-list');
+      if (!completed.length) {
+        box.innerHTML = `<div class="py-6 text-center text-sm text-[var(--muted-foreground)]">No hotel modules completed yet. Watch your first training video to grow your chef rank!</div>`;
+      } else {
+        box.innerHTML = completed.map(v => `
+          <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--content)] flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="font-semibold text-sm truncate">${escapeHtml(v.title)}</div>
+              <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(v.category)} &bull; ${state.quizPassedIds.includes(v.id) ? 'SOP Quiz Passed ✓' : 'Watched'}</div>
+            </div>
+            <span class="text-xs font-semibold tabular text-[var(--success)] shrink-0">+${v.points} pts</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    /* ===================== WALLET ===================== */
+    function renderWallet() {
+      updateHeader();
+      document.getElementById('wallet-balance').textContent = fmtRs(state.points);
+      document.getElementById('wallet-points').textContent = `${state.points.toLocaleString()} pts`;
+      document.getElementById('wallet-total').textContent = fmtRs(state.totalEarnedPoints);
+      document.getElementById('wallet-pending').textContent = `Rs. ${state.pendingRs.toFixed(2)}`;
+
+      document.querySelectorAll('.method-btn').forEach(btn => {
+        const active = btn.dataset.method === state.payoutMethod;
+        btn.className = `method-btn px-3 py-2.5 rounded-lg border text-xs sm:text-sm font-semibold transition-colors ${active ? 'border-[var(--primary)] bg-primary-soft text-[var(--primary)]' : 'border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`;
+      });
+
+      const txBox = document.getElementById('tx-list');
+      if (!state.transactions.length) {
+        txBox.innerHTML = `<div class="py-6 text-center text-sm text-[var(--muted-foreground)]">No transactions yet.</div>`;
+        return;
+      }
+
+      txBox.innerHTML = `
+        <table class="w-full text-left text-xs sm:text-sm border-collapse min-w-[460px]">
+          <thead>
+            <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+              <th class="py-2 pr-3 font-medium">Activity</th>
+              <th class="py-2 px-3 font-medium">Detail</th>
+              <th class="py-2 px-3 font-medium">Date</th>
+              <th class="py-2 pl-3 font-medium text-right">Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${state.transactions.map(t => `
+              <tr class="border-b border-[var(--border)]">
+                <td class="py-2.5 pr-3 font-medium truncate max-w-[200px]">${escapeHtml(t.title)}</td>
+                <td class="py-2.5 px-3 text-[var(--muted-foreground)]">${escapeHtml(t.detail)}</td>
+                <td class="py-2.5 px-3 text-[var(--muted-foreground)] tabular">${escapeHtml(t.date)}</td>
+                <td class="py-2.5 pl-3 text-right font-semibold tabular ${t.type === 'withdraw' ? 'text-[var(--warning)]' : 'text-[var(--success)]'}">
+                  ${t.type === 'withdraw' ? `-Rs. ${(t.points / 10).toFixed(2)}` : `+Rs. ${(t.points / 10).toFixed(2)}`}
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function selectMethod(method) {
+      state.payoutMethod = method;
+      saveState();
+      renderWallet();
+    }
+
+    function submitWithdraw(e) {
+      e.preventDefault();
+      const account = document.getElementById('wd-account').value.trim();
+      const amount = Number(document.getElementById('wd-amount').value);
+      const ptsNeeded = Math.round(amount * 10);
+      if (amount < 100) {
+        showToast('Minimum withdrawal is Rs. 100.', 'error');
+        return;
+      }
+      if (ptsNeeded > state.points) {
+        showToast('Insufficient balance. Watch more hotel lessons!', 'error');
+        return;
+      }
+      state.points -= ptsNeeded;
+      state.pendingRs += amount;
+      state.transactions.unshift({
+        id: 'wd_' + Date.now(),
+        type: 'withdraw',
+        title: `Payout to ${state.payoutMethod}`,
+        detail: `${account} (Demo pending)`,
+        points: ptsNeeded,
+        date: new Date().toLocaleDateString()
+      });
+      saveState();
+      document.getElementById('wd-amount').value = '';
+      renderWallet();
+      showToast(`Demo payout request of Rs. ${amount} sent to ${state.payoutMethod}!`, 'success');
+    }
+
+    function copyReferral() {
+      const link = document.getElementById('ref-link-box').textContent.trim();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).then(() => showToast('Form invite link copied!', 'success')).catch(() => showToast('Link ready: ' + link));
+      } else {
+        showToast('Link ready: ' + link);
+      }
+    }
+
+    function simulateReferral() {
+      state.referralCount += 1;
+      state.points += 250;
+      state.totalEarnedPoints += 250;
+      state.transactions.unshift({
+        id: 'ref_' + Date.now(),
+        type: 'earn',
+        title: `Referral Bonus #${state.referralCount}`,
+        detail: 'Chef filled form & finished 1st lesson (Demo)',
+        points: 250,
+        date: new Date().toLocaleDateString()
+      });
+      saveState();
+      updateHeader();
+      renderWallet();
+      showToast('Referral joined! +Rs. 25 (250 pts) added.', 'success');
+    }
+
+    /* ===================== ADMIN: FORMS TABLE + ADD VIDEO ===================== */
+    function renderFormsTable() {
+      document.getElementById('forms-count').textContent = state.joinedMembers.length;
+      const box = document.getElementById('forms-table');
+      if (!state.joinedMembers.length) {
+        box.innerHTML = `<div class="py-5 text-center text-sm text-[var(--muted-foreground)]">No form submissions yet.</div>`;
+        return;
+      }
+      box.innerHTML = `
+        <table class="w-full text-left text-xs sm:text-sm border-collapse min-w-[540px]">
+          <thead>
+            <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+              <th class="py-2 pr-3 font-medium">Chef Name</th>
+              <th class="py-2 px-3 font-medium">Phone</th>
+              <th class="py-2 px-3 font-medium">City</th>
+              <th class="py-2 px-3 font-medium">Level</th>
+              <th class="py-2 px-3 font-medium">Department</th>
+              <th class="py-2 pl-3 font-medium text-right">Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${state.joinedMembers.map(m => `
+              <tr class="border-b border-[var(--border)]">
+                <td class="py-2.5 pr-3 font-semibold">${escapeHtml(m.name)}</td>
+                <td class="py-2.5 px-3 text-[var(--muted-foreground)] tabular">${escapeHtml(m.phone)}</td>
+                <td class="py-2.5 px-3 text-[var(--muted-foreground)]">${escapeHtml(m.city)}</td>
+                <td class="py-2.5 px-3">${escapeHtml(m.level)}</td>
+                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-md bg-primary-soft text-[var(--primary)] text-xs font-medium">${escapeHtml(m.dept)}</span></td>
+                <td class="py-2.5 pl-3 text-right text-[var(--muted-foreground)] tabular">${escapeHtml(m.date)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function addNewVideo(e) {
+      e.preventDefault();
+      const title = document.getElementById('nv-title').value.trim();
+      const category = document.getElementById('nv-category').value;
+      const level = document.getElementById('nv-level').value;
+      const instructor = document.getElementById('nv-instructor').value.trim();
+      const points = Number(document.getElementById('nv-points').value) || 200;
+      const ingredients = document.getElementById('nv-ingredients').value.split(',').map(s => s.trim()).filter(Boolean);
+      const desc = document.getElementById('nv-desc').value.trim();
+      const chapters = document.getElementById('nv-points-list').value.split('\n').map(s => s.trim()).filter(Boolean);
+      const q = document.getElementById('nv-quiz-q').value.trim();
+      const a = document.getElementById('nv-quiz-a').value.trim();
+      const b = document.getElementById('nv-quiz-b').value.trim();
+
+      if (!chapters.length) {
+        showToast('Add at least one SOP step.', 'error');
+        return;
+      }
+
+      const answerIndex = Math.random() < 0.5 ? 0 : 1;
+      const options = answerIndex === 0 ? [a, b] : [b, a];
+
+      state.videos.unshift({
+        id: 'h_' + Date.now(),
+        title,
+        category,
+        level,
+        instructor,
+        durationSec: Math.max(12, chapters.length * 5),
+        displayDuration: `${Math.max(5, chapters.length * 3)}:00`,
+        servings: 'Hotel batch',
+        points,
+        accent: state.videos.length % 6,
+        ingredients,
+        desc,
+        chapters,
+        quiz: { q, options, answer: answerIndex }
+      });
+      state.selectedCategory = 'All';
+      saveState();
+      e.target.reset();
+      showToast(`Published "${title}"!`, 'success');
+      switchTab('home');
+    }
+
+    function resetDemo() {
+      state = defaultState();
+      saveState();
+      document.getElementById('join-form').reset();
+      openEntryForm();
+      showToast('Demo reset — please fill the entry form again.');
+    }
+
+    window.addEventListener('themechange', () => {
+      if (activeTab === 'watch') drawLessonCanvas();
+      if (activeTab === 'home') renderVideos();
+      if (activeTab === 'skills') renderSkills();
+    });
+
+    window.addEventListener('resize', () => {
+      if (activeTab === 'watch') drawLessonCanvas();
+    });
+
+    function applyTheme(mode) {
+      const isDark = mode === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      document.querySelectorAll('.theme-icon').forEach(el => {
+        el.textContent = isDark ? '☀️' : '🌙';
+      });
+      try { localStorage.setItem('hotelchef_theme', mode); } catch {}
+      window.dispatchEvent(new Event('themechange'));
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.contains('dark');
+      applyTheme(isDark ? 'light' : 'dark');
+    }
+
+    (function initTheme() {
+      let saved = null;
+      try { saved = localStorage.getItem('hotelchef_theme'); } catch {}
+      if (!saved) {
+        saved = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      applyTheme(saved);
+    })();
+
+    // Prefill referral code from URL ?ref=...
+    (function initRefFromUrl() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const ref = params.get('ref');
+        if (ref) {
+          const refInput = document.getElementById('jf-ref');
+          if (refInput && !refInput.value) refInput.value = ref.toUpperCase();
+        }
+      } catch {}
+    })();
+
+    // Boot: Always open Entry Form first if user hasn't joined yet
+    if (state.profile) {
+      enterMainApp();
+    } else {
+      openEntryForm();
+    }
+  </script>
+</body>
+</html>
