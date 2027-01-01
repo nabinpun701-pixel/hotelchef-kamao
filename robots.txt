@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nabinpun701-pixel.github.io/hotelchef-kamao/sitemap.xml

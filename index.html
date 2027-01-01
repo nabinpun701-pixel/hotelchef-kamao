@@ -4,11 +4,54 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HotelChef Kamao — Hotel Cooking Training &amp; Earning App</title>
-  <meta name="description" content="Fill the quick chef registration form, enter the hotel cooking academy, watch commercial kitchen videos, pass quizzes, and earn rewards." />
+  <meta name="description" content="HotelChef Kamao: Fill the quick chef registration form, enter the hotel cooking academy, watch commercial kitchen videos (Tandoor, Continental, Wok, Banquet, Bakery, HACCP), pass quizzes, and earn rewards." />
+  <meta name="keywords" content="HotelChef Kamao, hotel cooking app, chef training Nepal, hotel kitchen course, cooking earning app, HACCP food safety, tandoor gravy recipe, continental sauces" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="HotelChef Kamao" />
+  <link rel="canonical" href="https://nabinpun701-pixel.github.io/hotelchef-kamao/" />
+
+  <!-- Open Graph / WhatsApp / Facebook Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HotelChef Kamao" />
+  <meta property="og:title" content="HotelChef Kamao — Hotel Cooking Training &amp; Earning App" />
+  <meta property="og:description" content="Quick chef registration form fill-up (+Rs. 20 join bonus), 6 hotel kitchen training lessons, SOP quizzes, and earning tracker." />
+  <meta property="og:url" content="https://nabinpun701-pixel.github.io/hotelchef-kamao/" />
+  <meta property="og:image" content="https://nabinpun701-pixel.github.io/hotelchef-kamao/icons/icon-512.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="HotelChef Kamao — Hotel Cooking Training &amp; Earning App" />
+  <meta name="twitter:description" content="Watch hotel cooking lessons, pass SOP quizzes, build chef skills, and earn rewards." />
+  <meta name="twitter:image" content="https://nabinpun701-pixel.github.io/hotelchef-kamao/icons/icon-512.png" />
+
+  <!-- PWA & Icons -->
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
   <meta name="theme-color" content="#ea580c" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="HotelChef Kamao" />
+
+  <!-- Structured Data for Google Search -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "HotelChef Kamao",
+    "url": "https://nabinpun701-pixel.github.io/hotelchef-kamao/",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "All",
+    "description": "Hotel cooking training and earning web app with chef registration form, commercial kitchen modules, SOP quizzes, and reward wallet.",
+    "image": "https://nabinpun701-pixel.github.io/hotelchef-kamao/icons/icon-512.png",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "NPR"
+    }
+  }
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -782,6 +825,21 @@
         </button>
       </div>
     </nav>
+  </div>
+
+  <!-- PWA Install Banner (auto-shows on supported Android/Chrome browsers) -->
+  <div id="install-banner" class="hidden fixed bottom-20 md:bottom-5 left-4 right-4 md:left-auto md:right-5 md:max-w-sm z-40 rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-xl p-3.5 flex items-center justify-between gap-3 toast-enter">
+    <div class="flex items-center gap-3 min-w-0">
+      <img src="icons/icon-192.png" alt="HotelChef Kamao" class="w-10 h-10 rounded-xl shrink-0" />
+      <div class="leading-tight min-w-0">
+        <div class="text-sm font-bold truncate">Install HotelChef Kamao</div>
+        <div class="text-xs text-[var(--muted-foreground)] truncate">Home screen ma app jastai rakhnus</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button type="button" onclick="dismissInstall()" aria-label="Dismiss" class="w-7 h-7 rounded-lg text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)]">✕</button>
+      <button type="button" onclick="triggerInstall()" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90">Install</button>
+    </div>
   </div>
 
   <!-- Toast Notification -->
@@ -1948,6 +2006,34 @@
         }
       } catch {}
     })();
+
+    // PWA Service Worker & Install Prompt
+    let deferredInstallPrompt = null;
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      try {
+        if (sessionStorage.getItem('hc_install_dismissed')) return;
+      } catch {}
+      document.getElementById('install-banner')?.classList.remove('hidden');
+    });
+    function triggerInstall() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      deferredInstallPrompt.userChoice.finally(() => {
+        deferredInstallPrompt = null;
+        document.getElementById('install-banner')?.classList.add('hidden');
+      });
+    }
+    function dismissInstall() {
+      document.getElementById('install-banner')?.classList.add('hidden');
+      try { sessionStorage.setItem('hc_install_dismissed', '1'); } catch {}
+    }
 
     // Boot: Always open Entry Form first if user hasn't joined yet
     if (state.profile) {
